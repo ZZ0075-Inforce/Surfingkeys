@@ -19,7 +19,9 @@ for (const file of process.argv.slice(2)) {
     // 術語表本身就是定義禁用詞的地方，對它跑 BANNED 檢查必然全中——只查簡體字
     const isGlossary = /CONTEXT\.md$/.test(file);
     console.log(`\n=== ${file}${isGlossary ? '  (術語表：略過禁用詞檢查)' : ''} ===`);
-    const lines = fs.readFileSync(file, 'utf8').split('\n');
+    // 去掉 CR：git 在 Windows 會把工作區檔案正規化成 CRLF，殘留的 \r 會讓
+    // 任何以 $ 收尾的規則配不到（ALLOW 的表格規則就這樣失效過一次）。
+    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
     let hits = 0;
     let inFence = false;
     lines.forEach((line, i) => {
