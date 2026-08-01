@@ -25,7 +25,7 @@ git fetch upstream
 
 ## 注意
 
-`git fetch upstream` 之後不要急著 merge。先確認分歧清單是最新的——目前清單裡有 15 個檔案，其中 `README.md` 與上游幾乎沒有共同內容，`README_CN.md` 已刪除會產生 delete/modify 衝突。
+`git fetch upstream` 之後不要急著 merge。先確認分歧清單是最新的——目前清單裡有 16 個檔案，其中 `README.md` 與上游幾乎沒有共同內容，`README_CN.md` 已刪除會產生 delete/modify 衝突。
 
 ## 為什麼還沒做
 

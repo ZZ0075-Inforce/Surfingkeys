@@ -30,7 +30,7 @@ npm run build:dev
 ```powershell
 npm run build:dev     # 開發版打包到 dist/dev/<browser>/
 npm run build:prod    # 正式版
-npm run build:doc     # 從 JSDoc 產生 docs/api.md
+npm run build:doc     # 從 JSDoc 產生 API 文件
 npm test              # jest
 ```
 

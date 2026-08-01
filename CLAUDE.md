@@ -56,7 +56,7 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 | `src/content_scripts/common/default.js` | 移除百度搜尋別名（連帶移除 `ob`／`sb`／`sob`／`sB`／`soB`） |
 | `src/content_scripts/ui/frontend.js` | usage popover 的「更多說明」連結改指本 fork |
 | `src/background/start.js` | 移除 `setUninstallURL`；`onInstalled` 內的 `chrome.userScripts` 加上可用性防護 |
-| `README.md` | **整份重寫**為繁中的極簡 fork 說明（704 → 148 行）。與上游幾乎沒有共同內容，merge 時直接取本地版 |
+| `README.md` | **整份重寫**為繁中的極簡 fork 說明（703 → 148 行）。與上游幾乎沒有共同內容，merge 時直接取本地版 |
 | `README_CN.md` | **已刪除**。上游改動它會產生 delete/modify 衝突，一律選擇刪除 |
 | `.github/FUNDING.yml` | **已刪除**——與移除捐款區塊同一個決定 |
 | `config/jest/testServer.js` | `spawn` 加 `shell: true`，否則 Windows 找不到 `npm.cmd` |
@@ -74,7 +74,7 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 
 ## 常用指令
 
-- `npm test` — 跑 jest。**目前 65 通過、7 失敗**，7 個都是上游／環境既有問題（jsdom 缺 `TextEncoder`、chrome mock 不完整、markdown 的 shadowRoot），與本 fork 無關，依方針不主動接。改動後要看的是這個數字有沒有變差
+- `npm test` — 跑 jest。**目前 127 通過、7 失敗、1 todo**，7 個都是上游／環境既有問題（jsdom 缺 `TextEncoder`、chrome mock 不完整、markdown 的 shadowRoot），與本 fork 無關，依方針不主動接。改動後要看的是這個數字有沒有變差
 - `npm run build:dev` / `npm run build:prod` — webpack 打包到 `dist/<mode>/<browser>/`
 - `npm run build:doc` — 從 JSDoc 產生 `docs/api.md`
 

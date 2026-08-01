@@ -12,7 +12,7 @@ Status: ready-for-agent
 | `.github/workflows/stale.yml` | 自動關閉閒置 issue，沒有對象 |
 | `.github/workflows/nodejs.yml` | 上游的 CI。本 fork 沒有用 GitHub Actions，README 也已經不放 CI badge |
 
-`.github/FUNDING.yml` 已於 `3b81e89` 一併刪除（與移除捐款段落同源），這裡不再重複。
+`.github/FUNDING.yml` 已於 `4217b28` 一併刪除（與移除捐款段落同源），這裡不再重複。
 
 ## 建議
 
