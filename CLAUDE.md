@@ -40,9 +40,11 @@
 | --- | --- |
 | `src/pages/l10n.json` | 新增 `zh-TW` 區塊（253 條）。**純附加**在檔尾，zh-CN／ru-RU／ko-Kr 未動，上游更新那些語言不會衝突 |
 | `src/pages/options.html` | 設定頁介面繁中化；移除捐款區塊與失效的問題回報連結 |
-| `src/content_scripts/options.js` | 介面字串繁中化；移除已刪除的 `#donationDiv` 參照；重設確認改用 `dataset` 旗標而非比對顯示文字；`basicMappings` 白名單補上 `ZZ`／`ZR` |
+| `src/content_scripts/options.js` | 介面字串繁中化；移除已刪除的 `#donationDiv` 參照；重設確認改用 `dataset` 旗標而非比對顯示文字；`basicMappings` 白名單補上 `ZZ`／`ZR`、移除 `ob` |
 | `src/content_scripts/common/utils.js` | `reportIssue()` 改為就地顯示錯誤細節，不再連向上游 issue 表單 |
-| `src/pages/popup.html` / `popup.js` | 移除問題回報入口，以及隨之失效的 `String.prototype.format` |
+| `src/pages/popup.html` / `popup.js` | 工具列 popup 繁中化；移除問題回報入口，以及隨之失效的 `String.prototype.format` |
+| `src/pages/start.html` / `src/content_scripts/start.js` | 新分頁繁中化；「顯示完整快速鍵列表」改用 `a[href="#full-list"]` 選取，不再依賴 `marked` 從標題文字 slugify 出來的 id |
+| `src/content_scripts/common/default.js` | 移除百度搜尋別名（連帶移除 `ob`／`sb`／`sob`／`sB`／`soB`） |
 | `src/content_scripts/ui/frontend.js` | usage popover 的「更多說明」連結改指本 fork |
 | `src/background/start.js` | 移除 `setUninstallURL`；`onInstalled` 內的 `chrome.userScripts` 加上可用性防護 |
 | `package.json` | 兩個上游建置缺陷的修復，見下 |

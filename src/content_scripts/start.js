@@ -31,7 +31,9 @@ RUNTIME("getTopSites", null, function(response) {
         });
     };
 
-    document.querySelector('#show-full-list-of-surfingkeys>a').onclick = function() {
+    // 用 href 選取，不要用 marked 從標題文字 slugify 出來的 id
+    // —— 標題一翻譯，那個 id 就變了。
+    document.querySelector('#quickIntro a[href="#full-list"]').onclick = function() {
         var cl = screen1.classList;
         cl.remove("fadeOut");
         cl.remove("fadeIn");

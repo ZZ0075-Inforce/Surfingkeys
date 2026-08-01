@@ -37,4 +37,6 @@
 - 設定頁不再受 `settings.language` 影響，永遠是繁中；`l10n.json` 管的三個介面仍然受它影響。兩套機制觸發條件不同，但因為使用者的 `navigator.language` 就是 `zh-TW`，實際觀感一致
 - **直接改寫 HTML 會打破 JS 對顯示文字的比對**。實作時就踩到一次：`options.js` 原本以 `if (this.innerText === "Reset")` 判斷重設按鈕的兩段式確認，`<h3>` 改成「重設設定」後該比較永遠為 false，按下重設會跳過警告直接清空設定。已改用 `dataset.confirming` 旗標，行為與上游相同但不再依賴文字比對。
 
-  **日後再改設定頁文案時，必須先搜尋 `options.js` 有沒有拿該字串做比較。**
+  同一類問題在新分頁又出現一次，而且更隱蔽：`start.js` 原本用 `document.querySelector('#show-full-list-of-surfingkeys>a')`，那個 id 是 `marked` 從標題文字 `## [Show full list of Surfingkeys](#)` **自動 slugify 產生的**。標題翻成中文後 `marked` 產生的是 `id="顯示完整快速鍵列表"`，選擇器會回傳 `null` 並拋 TypeError。已改成用 `a[href="#full-list"]` 選取——href 不受文字影響。
+
+  **日後改任何介面文案前，必須先確認 JS 沒有依賴那段文字**：直接比對（`innerText === "..."`）、或間接依賴（由文字產生的 DOM id、class、slug）都算。

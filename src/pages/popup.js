@@ -9,7 +9,7 @@ function RUNTIME(action, args, callback) {
 
 function updateStatus(blocklist) {
     var disabled = blocklist.hasOwnProperty('.*');
-    disableAll.textContent = (disabled ? 'Enable ' : 'Disable ') + version;
+    disableAll.textContent = (disabled ? '啟用 ' : '停用 ') + version;
     RUNTIME('setSurfingkeysIcon', {
         status: disabled
     });
