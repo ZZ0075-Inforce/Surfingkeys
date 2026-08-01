@@ -82,7 +82,9 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 
 ## 安裝與更新
 
-裝進瀏覽器、自動更新的三條路（載入未封裝 / 自架 update_url / CWS 私人發布）詳見 `docs/distribution.md`，目前尚未選定。
+**已選定「載入未封裝」**——單機自用，不需要自動更新。更新流程是 `git pull` → `npm run build:dev` → `chrome://extensions` 按重新載入 → **再重新整理網頁**（content script 是頁面載入時注入的）。
+
+另外兩條路（自架 `update_url` / CWS 私人發布）保留在 `docs/distribution.md` 當參考，改用的時機是開始有第二台機器要同步。
 
 `src/manifest.json` 雖然是 MV2，但 `config/webpack.config.js` 打包時會把 chromium 分支改寫成 MV3——**Chrome 拿到的是 MV3**。
 

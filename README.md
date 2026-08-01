@@ -23,7 +23,9 @@ npm run build:dev
 
 然後在 `chrome://extensions` 開啟開發人員模式 → 「載入未封裝項目」→ 選 `dist\development\chrome`。
 
-自動更新的另外兩條路（自架 `update_url`、Chrome Web Store 私人發布）見 [docs/distribution.md](./docs/distribution.md)，尚未選定。
+更新：`git pull` → `npm run build:dev` → 按重新載入 → **再重新整理網頁**（content script 是頁面載入時注入的）。
+
+這條路是刻意選的——單機自用不需要自動更新。另外兩條（自架 `update_url`、Chrome Web Store 私人發布）見 [docs/distribution.md](./docs/distribution.md)。
 
 ## 建置
 
