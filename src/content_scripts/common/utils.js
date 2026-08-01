@@ -380,9 +380,15 @@ function parseQueryString(query) {
 }
 
 function reportIssue(title, description) {
-    title = encodeURIComponent(title);
-    description = "%23%23+Error+details%0A%0A{0}%0A%0ASurfingKeys%3A+{1}%0A%0AChrome%3A+{2}%0A%0AURL%3A+{3}%0A%0A%23%23+Context%0A%0A%2A%2APlease+replace+this+with+a+description+of+how+you+were+using+SurfingKeys.%2A%2A".format(encodeURIComponent(description), chrome.runtime.getManifest().version, encodeURIComponent(navigator.userAgent), encodeURIComponent(window.location.href));
-    var error = '<h2>Uh-oh! The SurfingKeys extension encountered a bug.</h2> <p>Please click <a href="https://github.com/brookhong/Surfingkeys/issues/new?title={0}&body={1}" target=_blank>here</a> to start filing a new issue, append a description of how you were using SurfingKeys before this message appeared, then submit it.  Thanks for your help!</p>'.format(title, description);
+    // 這個 fork 沒有對外的問題回報管道，所以就地把細節攤開讓使用者自行複製。
+    const details = [
+        title,
+        description,
+        `Surfingkeys: ${chrome.runtime.getManifest().version}`,
+        `UA: ${navigator.userAgent}`,
+        `URL: ${window.location.href}`,
+    ].join("\n");
+    const error = `<h2>Surfingkeys 發生錯誤</h2><p>以下是這次錯誤的細節，可直接選取複製。按 Esc 關閉。</p><pre style="white-space: pre-wrap; user-select: text;">${htmlEncode(details)}</pre>`;
 
     showPopup(error);
 }

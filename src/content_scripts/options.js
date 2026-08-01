@@ -79,7 +79,6 @@ export default function(
     } else if (getBrowserName().startsWith("Safari")) {
         document.querySelector("#localPathHelpForFile").remove();
         document.querySelector("#proxySettings").style.display = "none";
-        document.querySelector("#donationDiv").style.display = "none";
     }
     var proxyModeSelect = document.querySelector("#proxyMode>select");
     var proxyGroup = document.getElementById("proxyMode").parentElement;
@@ -92,9 +91,9 @@ export default function(
     };
 
     function renderAutoproxyHosts(rs, divProxyPair, number) {
-        var desc = "For below hosts, above proxy will be used, click ❌ to remove one.";
+        var desc = "下列主機將使用上方的 Proxy，點擊 ❌ 可移除。";
         if (rs.proxyMode === "bypass") {
-            desc = "For below hosts, <b>NO</b> proxy will be used, click ❌ to remove one.";
+            desc = "下列主機將<b>不</b>使用 Proxy，點擊 ❌ 可移除。";
         }
         setSanitizedContent(divProxyPair.querySelector('.autoproxy_hosts>h3'), desc);
 
@@ -276,13 +275,15 @@ export default function(
         });
     };
     document.getElementById('resetSettings').onclick = function() {
-        if (this.innerText === "Reset") {
-            this.innerText = "WARNING! This will clear all your settings. Click this again to continue.";
+        // 用旗標而非比對顯示文字 —— 文案改動不會讓確認步驟無聲失效。
+        if (!this.dataset.confirming) {
+            this.dataset.confirming = "1";
+            this.innerText = "警告！這會清除你所有的設定。再按一次以繼續。";
         } else {
             RUNTIME("resetSettings", null, function(response) {
                 renderSettings(response.settings);
                 renderKeyMappings(response.settings);
-                showBanner('Settings reset', 1000);
+                showBanner('設定已重設', 1000);
             });
         }
     };
@@ -330,12 +331,14 @@ export default function(
                 }
             });
 
-            showBanner('Settings saved', 1000);
+            showBanner('設定已儲存', 1000);
         }
     }
     document.getElementById('save_button').onclick = saveSettings;
 
-    var basicMappings = ['d', 'R', 'f', 'E', 'e', 'x', 'gg', 'j', '/', 'n', 'r', 'k', 'S', 'C', 'on', 'G', 'v', 'i', ';e', 'og', 'g0', 't', '<Ctrl-6>', 'yy', 'g$', 'D', 'ob', 'X', 'sg', 'cf', 'yv', 'yt', 'N', 'l', 'cc', '$', 'yf', 'w', '0', 'yg', 'ow', 'cs', 'b', 'om', 'ya', 'h', 'gU', 'W', 'B', 'F', ';j'];
+    var basicMappings = ['d', 'R', 'f', 'E', 'e', 'x', 'gg', 'j', '/', 'n', 'r', 'k', 'S', 'C', 'on', 'G', 'v', 'i', ';e', 'og', 'g0', 't', '<Ctrl-6>', 'yy', 'g$', 'D', 'ob', 'X', 'sg', 'cf', 'yv', 'yt', 'N', 'l', 'cc', '$', 'yf', 'w', '0', 'yg', 'ow', 'cs', 'b', 'om', 'ya', 'h', 'gU', 'W', 'B', 'F', ';j',
+        // 加進白名單才會出現在「按鍵對應」，才能用 🚫 停用。
+        'ZZ', 'ZR'];
 
 
     document.addEventListener("surfingkeys:defaultSettingsLoaded", function(evt) {
