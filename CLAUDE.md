@@ -23,7 +23,9 @@
 
 ### 說明文件
 
-`README.md`（英文）與 `README_CN.md`（简体中文）之後都要改為繁體中文。`README_CN.md` 是简体，處理方式是**重寫**而非逐字轉換——簡轉繁的機器輸出會留下大量非台灣用語。
+`README.md` 已重寫為繁中的 fork 說明——**極簡，只放一句話結論加指標**，不重複上游的功能說明（那些在 `?` 說明 popover 裡，已繁中化）。`README_CN.md` 已刪除。決策理由見 [ADR-0003](./docs/adr/0003-readme-as-minimal-fork-pointer.md)。
+
+README 唯一保留的實質內容是 **`settings` 屬性清單（59 條）**——產品內查不到，`docs/API.md` 也不含它。那份表格是手工鏡像，靠 `tests/docs/settings-doc.test.js` 防止再次漂移。
 
 ### 用語規則
 
@@ -47,20 +49,25 @@
 | `src/content_scripts/common/default.js` | 移除百度搜尋別名（連帶移除 `ob`／`sb`／`sob`／`sB`／`soB`） |
 | `src/content_scripts/ui/frontend.js` | usage popover 的「更多說明」連結改指本 fork |
 | `src/background/start.js` | 移除 `setUninstallURL`；`onInstalled` 內的 `chrome.userScripts` 加上可用性防護 |
-| `package.json` | 兩個上游建置缺陷的修復，見下 |
+| `README.md` | **整份重寫**為繁中的極簡 fork 說明（704 → 148 行）。與上游幾乎沒有共同內容，merge 時直接取本地版 |
+| `README_CN.md` | **已刪除**。上游改動它會產生 delete/modify 衝突，一律選擇刪除 |
+| `.github/FUNDING.yml` | **已刪除**——與移除捐款區塊同一個決定 |
+| `config/jest/testServer.js` | `spawn` 加 `shell: true`，否則 Windows 找不到 `npm.cmd` |
+| `package.json` | 三個上游建置缺陷的修復，外加 `homepage` 改指本 fork，見下 |
 
-刻意**保留**指向上游的連結：`start.html` 的 FAQ 與 `front.js` 的 Register-inline-query——都指向上游 wiki，本 fork 不會重寫那些內容，移除等於自斷文件。
+刻意**保留**指向上游的連結：`start.html` 的 FAQ 與 `front.js` 的 Register-inline-query（都指向上游 wiki），以及 `README.md` 裡指向上游完整功能說明的那一條——本 fork 不會重寫那些內容，移除等於自斷文件。
 
-### package.json 的兩個修復
+### package.json 的三個修復
 
-上游把 `package-lock.json` 加進 `.gitignore`，相依版本會漂移，導致乾淨環境下 build 直接失敗：
+上游把 `package-lock.json` 加進 `.gitignore`，相依版本會漂移，導致乾淨環境下 build 與 test 直接失敗：
 
 1. `config/webpack.config.js` require 了 `terser-webpack-plugin` 卻沒宣告。webpack 5.109 起不再附帶它 → 補進 devDependencies
 2. `@types/node` 是傳遞相依，會解析到需要 TypeScript 5.x 的版本，而專案是 TS 4.9 → 釘在 `^18`。不升 TypeScript 是因為 ts-jest 27 只支援 TS 4.x
+3. `@babel/plugin-transform-runtime` 有宣告，但它的執行期夥伴 `@babel/runtime` 沒有（Babel 官方要求自己裝）→ 補進 **dependencies**（不是 dev，轉譯後的程式碼會 import 它）。少了它 `npm test` 在 globalSetup 就整個掛掉，一個測試都跑不到
 
 ## 常用指令
 
-- `npm test` — 跑 jest
+- `npm test` — 跑 jest。**目前 65 通過、7 失敗**，7 個都是上游／環境既有問題（jsdom 缺 `TextEncoder`、chrome mock 不完整、markdown 的 shadowRoot），與本 fork 無關，依方針不主動接。改動後要看的是這個數字有沒有變差
 - `npm run build:dev` / `npm run build:prod` — webpack 打包到 `dist/<mode>/<browser>/`
 - `npm run build:doc` — 從 JSDoc 產生 `docs/api.md`
 
