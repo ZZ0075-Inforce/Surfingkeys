@@ -1,0 +1,85 @@
+# Surfingkeys（繁體中文化 fork）
+
+## 這個 fork 的目的
+
+上游是 [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys)——提供 Vim 風格鍵盤操作的 Chrome / Firefox 擴充套件。這個 fork（`ZZ0075-Inforce/Surfingkeys`）主要做兩件事：
+
+1. **繁體中文化**——介面文案與說明文件改為繁體中文（台灣用語）
+2. **精簡**——移除自己用不到的功能
+
+上游的一般功能開發、bug 修復不是這裡的重點；除非跟上面兩項有關，否則不主動接。
+
+## 繁體中文化怎麼做
+
+### 介面字串
+
+字串表在 `src/pages/l10n.json`，頂層以語言標籤分組，目前有 `zh-CN`、`ru-RU`、`ko-Kr`。繁中要新增 `zh-TW` 區塊。
+
+查表邏輯在 `src/content_scripts/common/utils.js:772` 的 `initL10n()`，三件事要記得：
+
+- **key 是英文原字串**，value 是譯文；查不到就原樣回傳英文，所以可以逐步翻譯，不必一次補齊
+- 語言由 `runtime.conf.language || navigator.language` 決定，**精確比對**——`zh-TW` 不會 fallback 到 `zh-CN`，必須自己開一個完整區塊
+- `en-US` 會直接短路，根本不載入字串表
+
+### 說明文件
+
+`README.md`（英文）與 `README_CN.md`（简体中文）之後都要改為繁體中文。`README_CN.md` 是简体，處理方式是**重寫**而非逐字轉換——簡轉繁的機器輸出會留下大量非台灣用語。
+
+### 用語規則
+
+- 禁止簡體字（几→幾、启→啟、终→終、纸→紙、号→號⋯⋯）
+- 台灣慣用譯名：軟體／程式／檔案／函式／變數／相依套件／部署／雲端
+- 程式碼、檔名、套件名、英文專有名詞保留原文
+- 避免英文直譯語序
+
+## 與上游的關係
+
+以下檔案**已知會與上游分歧**。從上游 merge 時，這些檔案出現衝突是預期內的；其他檔案出現衝突就要當心，代表改動溢出了。
+
+| 檔案 | 分歧原因 |
+| --- | --- |
+| `src/pages/l10n.json` | 新增 `zh-TW` 區塊（253 條）。**純附加**在檔尾，zh-CN／ru-RU／ko-Kr 未動，上游更新那些語言不會衝突 |
+| `src/pages/options.html` | 設定頁介面繁中化；移除捐款區塊與失效的問題回報連結 |
+| `src/content_scripts/options.js` | 介面字串繁中化；移除已刪除的 `#donationDiv` 參照；重設確認改用 `dataset` 旗標而非比對顯示文字；`basicMappings` 白名單補上 `ZZ`／`ZR` |
+| `src/content_scripts/common/utils.js` | `reportIssue()` 改為就地顯示錯誤細節，不再連向上游 issue 表單 |
+| `src/pages/popup.html` / `popup.js` | 移除問題回報入口，以及隨之失效的 `String.prototype.format` |
+| `src/content_scripts/ui/frontend.js` | usage popover 的「更多說明」連結改指本 fork |
+| `src/background/start.js` | 移除 `setUninstallURL`；`onInstalled` 內的 `chrome.userScripts` 加上可用性防護 |
+| `package.json` | 兩個上游建置缺陷的修復，見下 |
+
+刻意**保留**指向上游的連結：`start.html` 的 FAQ 與 `front.js` 的 Register-inline-query——都指向上游 wiki，本 fork 不會重寫那些內容，移除等於自斷文件。
+
+### package.json 的兩個修復
+
+上游把 `package-lock.json` 加進 `.gitignore`，相依版本會漂移，導致乾淨環境下 build 直接失敗：
+
+1. `config/webpack.config.js` require 了 `terser-webpack-plugin` 卻沒宣告。webpack 5.109 起不再附帶它 → 補進 devDependencies
+2. `@types/node` 是傳遞相依，會解析到需要 TypeScript 5.x 的版本，而專案是 TS 4.9 → 釘在 `^18`。不升 TypeScript 是因為 ts-jest 27 只支援 TS 4.x
+
+## 常用指令
+
+- `npm test` — 跑 jest
+- `npm run build:dev` / `npm run build:prod` — webpack 打包到 `dist/<mode>/<browser>/`
+- `npm run build:doc` — 從 JSDoc 產生 `docs/api.md`
+
+`npm run build` 在 Windows 會失敗——它第一步跑 `npm run clean`（`rm -rf dist/*`），npm 走 cmd.exe 沒有 `rm`。用 `build:dev` / `build:prod`。
+
+## 安裝與更新
+
+裝進瀏覽器、自動更新的三條路（載入未封裝 / 自架 update_url / CWS 私人發布）詳見 `docs/distribution.md`，目前尚未選定。
+
+`src/manifest.json` 雖然是 MV2，但 `config/webpack.config.js` 打包時會把 chromium 分支改寫成 MV3——**Chrome 拿到的是 MV3**。
+
+## Agent skills
+
+### Issue tracker
+
+議題以 markdown 檔案形式存放在本倉庫的 `.scratch/<feature>/` 底下（這個 fork 的 GitHub Issues 已關閉）。詳見 `docs/agents/issue-tracker.md`。
+
+### Triage labels
+
+沿用五個標準 triage 角色，標籤字串與角色名稱相同。詳見 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+單一 context：根目錄 `CONTEXT.md` + `docs/adr/`。詳見 `docs/agents/domain.md`。
