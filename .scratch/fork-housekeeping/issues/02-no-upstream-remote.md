@@ -1,6 +1,6 @@
 # 02 — 沒有 upstream remote，「從上游 merge」目前做不到
 
-Status: ready-for-agent
+Status: resolved
 
 ## 問題
 
@@ -30,3 +30,20 @@ git fetch upstream
 ## 為什麼還沒做
 
 發現於 README 繁中化期間（2026-08-02）查 `git remote` 時。與當時的工作範圍無關，所以沒有順手加——加 remote 會改變 fetch 行為，值得單獨做並確認。
+
+## Comments
+
+**2026-08-02** — 已處理。
+
+```
+origin    https://github.com/ZZ0075-Inforce/Surfingkeys.git
+upstream  https://github.com/brookhong/Surfingkeys.git
+```
+
+`git fetch upstream` 抓到三個分支：`master`、`mv3`、`gh-pages`。
+
+**當下沒有待 merge 的上游更新**——`git rev-list --count HEAD..upstream/master` 回傳 0，代表上游 master 沒有我們還沒拿到的 commit。所以這次不需要處理任何衝突，分歧清單也還沒被實際考驗過。
+
+`CLAUDE.md` 的「與上游的關係」開頭補上了 remote 名稱與追更新的兩行指令。
+
+未做（刻意）：沒有把 `upstream` 的 push URL 停用（`git remote set-url --push upstream DISABLED`）。誤推到上游會因為沒有權限而失敗，風險低，但要加也只是一行。

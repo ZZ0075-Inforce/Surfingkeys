@@ -36,6 +36,13 @@ README 唯一保留的實質內容是 **`settings` 屬性清單（59 條）**—
 
 ## 與上游的關係
 
+上游掛在 `upstream` remote（`brookhong/Surfingkeys`），`origin` 是本 fork。追上游更新：
+
+```powershell
+git fetch upstream
+git log --oneline HEAD..upstream/master    # 先看有什麼
+```
+
 以下檔案**已知會與上游分歧**。從上游 merge 時，這些檔案出現衝突是預期內的；其他檔案出現衝突就要當心，代表改動溢出了。
 
 | 檔案 | 分歧原因 |
