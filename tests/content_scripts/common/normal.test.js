@@ -7,7 +7,10 @@ describe('normal mode', () => {
                 sendMessage: jest.fn(),
                 onMessage: {
                     addListener: jest.fn()
-                }
+                },
+                // insert.js 呼叫的是 chrome.runtime.getURL；下面的
+                // chrome.extension.getURL 是 MV2 舊 API，mock 沒跟著搬過來
+                getURL: jest.fn()
             },
             extension: {
                 getURL: jest.fn()

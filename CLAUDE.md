@@ -74,7 +74,7 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 
 ## 常用指令
 
-- `npm test` — 跑 jest。**目前 127 通過、7 失敗、1 todo**，7 個都是上游／環境既有問題（jsdom 缺 `TextEncoder`、chrome mock 不完整、markdown 的 shadowRoot），與本 fork 無關，依方針不主動接。改動後要看的是這個數字有沒有變差
+- `npm test` — 跑 jest。**目前 133 通過、1 失敗、1 todo**。唯一的失敗是 `markdown.test.js` 的 hints 那條，上游既有、已確認與本 fork 無關，診斷記在 `.scratch/fork-housekeeping/issues/04`。改動後要看的是這個數字有沒有變差
 - `npm run build:dev` / `npm run build:prod` — webpack 打包到 `dist/<mode>/<browser>/`
 - `npm run build:doc` — 從 JSDoc 產生 `docs/api.md`
 
