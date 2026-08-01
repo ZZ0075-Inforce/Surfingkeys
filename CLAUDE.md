@@ -58,7 +58,7 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 | `src/background/start.js` | 移除 `setUninstallURL`；`onInstalled` 內的 `chrome.userScripts` 加上可用性防護 |
 | `README.md` | **整份重寫**為繁中的極簡 fork 說明（703 → 148 行）。與上游幾乎沒有共同內容，merge 時直接取本地版 |
 | `README_CN.md` | **已刪除**。上游改動它會產生 delete/modify 衝突，一律選擇刪除 |
-| `.github/FUNDING.yml` | **已刪除**——與移除捐款區塊同一個決定 |
+| `.github/` 整個目錄 | **已刪除**：`FUNDING.yml`（與移除捐款區塊同源）、`ISSUE_TEMPLATE/bug_report.md`（Issues 已關閉）、`workflows/nodejs.yml`（跑 Node 12／14，一直是失敗的）、`workflows/stale.yml`（每天空轉）|
 | `config/jest/testServer.js` | `spawn` 加 `shell: true`，否則 Windows 找不到 `npm.cmd` |
 | `package.json` | 三個上游建置缺陷的修復，外加 `homepage` 改指本 fork，見下 |
 

@@ -39,75 +39,75 @@
 *   [searchSelectedWith][35]
     *   [Parameters][36]
     *   [Examples][37]
-*   [Clipboard.read][38]
+*   [RUNTIME][38]
     *   [Parameters][39]
     *   [Examples][40]
-*   [Clipboard.write][41]
+*   [aceVimMap][41]
     *   [Parameters][42]
     *   [Examples][43]
-*   [Hints.setNumeric][44]
-    *   [Examples][45]
-*   [Hints.setCharacters][46]
-    *   [Parameters][47]
-    *   [Examples][48]
-*   [Hints.dispatchMouseClick][49]
-    *   [Parameters][50]
-    *   [Examples][51]
-*   [Hints.click][52]
-    *   [Parameters][53]
-    *   [Examples][54]
-*   [Hints.create][55]
-    *   [Parameters][56]
-    *   [Examples][57]
-*   [Hints.style][58]
-    *   [Parameters][59]
-    *   [Examples][60]
-*   [Normal.passThrough][61]
-    *   [Parameters][62]
-*   [Normal.scroll][63]
-    *   [Parameters][64]
-*   [Normal.feedkeys][65]
+*   [addVimMapKey][44]
+    *   [Parameters][45]
+    *   [Examples][46]
+*   [getBrowserName][47]
+*   [Front.showBanner][48]
+    *   [Parameters][49]
+    *   [Examples][50]
+*   [Front.showPopup][51]
+    *   [Parameters][52]
+    *   [Examples][53]
+*   [isElementPartiallyInViewport][54]
+    *   [Parameters][55]
+*   [getLargeElements][56]
+    *   [Parameters][57]
+    *   [Examples][58]
+*   [getClickableElements][59]
+    *   [Parameters][60]
+    *   [Examples][61]
+*   [tabOpenLink][62]
+    *   [Parameters][63]
+    *   [Examples][64]
+*   [Clipboard.read][65]
     *   [Parameters][66]
-*   [Normal.jumpVIMark][67]
-    *   [Parameters][68]
-*   [Visual.style][69]
-    *   [Parameters][70]
-    *   [Examples][71]
-*   [Front.showEditor][72]
-    *   [Parameters][73]
-    *   [Examples][74]
-*   [Front.openOmnibar][75]
-    *   [Parameters][76]
-    *   [Examples][77]
-*   [Front.registerInlineQuery][78]
-    *   [Parameters][79]
-*   [RUNTIME][80]
-    *   [Parameters][81]
-    *   [Examples][82]
-*   [aceVimMap][83]
-    *   [Parameters][84]
-    *   [Examples][85]
-*   [addVimMapKey][86]
-    *   [Parameters][87]
-    *   [Examples][88]
-*   [getBrowserName][89]
-*   [Front.showBanner][90]
+    *   [Examples][67]
+*   [Clipboard.write][68]
+    *   [Parameters][69]
+    *   [Examples][70]
+*   [Hints.setNumeric][71]
+    *   [Examples][72]
+*   [Hints.setCharacters][73]
+    *   [Parameters][74]
+    *   [Examples][75]
+*   [Hints.dispatchMouseClick][76]
+    *   [Parameters][77]
+    *   [Examples][78]
+*   [Hints.click][79]
+    *   [Parameters][80]
+    *   [Examples][81]
+*   [Hints.create][82]
+    *   [Parameters][83]
+    *   [Examples][84]
+*   [Hints.style][85]
+    *   [Parameters][86]
+    *   [Examples][87]
+*   [Normal.passThrough][88]
+    *   [Parameters][89]
+*   [Normal.scroll][90]
     *   [Parameters][91]
-    *   [Examples][92]
-*   [Front.showPopup][93]
-    *   [Parameters][94]
-    *   [Examples][95]
-*   [isElementPartiallyInViewport][96]
+*   [Normal.feedkeys][92]
+    *   [Parameters][93]
+*   [Normal.jumpVIMark][94]
+    *   [Parameters][95]
+*   [Visual.style][96]
     *   [Parameters][97]
-*   [getLargeElements][98]
-    *   [Parameters][99]
-    *   [Examples][100]
-*   [getClickableElements][101]
-    *   [Parameters][102]
-    *   [Examples][103]
-*   [tabOpenLink][104]
-    *   [Parameters][105]
-    *   [Examples][106]
+    *   [Examples][98]
+*   [Front.showEditor][99]
+    *   [Parameters][100]
+    *   [Examples][101]
+*   [Front.openOmnibar][102]
+    *   [Parameters][103]
+    *   [Examples][104]
+*   [Front.registerInlineQuery][105]
+    *   [Parameters][106]
 
 ## mapkey
 
@@ -164,7 +164,7 @@ Map a key sequence to another in normal mode.
 *   `new_keystroke` **[string][107]** a key sequence to replace
 *   `old_keystroke` **[string][107]** a key sequence to be replaced
 *   `domain` **regex** a Javascript regex pattern to identify the domains that this mapping works. (optional, default `null`)
-*   `new_annotation` **[string][107]** use it instead of the annotation from old_keystroke if provided. (optional, default `null`)
+*   `new_annotation` **[string][107]** use it instead of the annotation from old\_keystroke if provided. (optional, default `null`)
 
 ### Examples
 
@@ -213,7 +213,7 @@ Map a key sequence to another in insert mode.
 *   `new_keystroke` **[string][107]** a key sequence to replace
 *   `old_keystroke` **[string][107]** a key sequence to be replaced
 *   `domain` **regex** a Javascript regex pattern to identify the domains that this mapping works. (optional, default `null`)
-*   `new_annotation` **[string][107]** use it instead of the annotation from old_keystroke if provided. (optional, default `null`)
+*   `new_annotation` **[string][107]** use it instead of the annotation from old\_keystroke if provided. (optional, default `null`)
 
 ## iunmap
 
@@ -237,7 +237,7 @@ Map a key sequence to another in omnibar.
 *   `new_keystroke` **[string][107]** a key sequence to replace
 *   `old_keystroke` **[string][107]** a key sequence to be replaced
 *   `domain` **regex** a Javascript regex pattern to identify the domains that this mapping works. (optional, default `null`)
-*   `new_annotation` **[string][107]** use it instead of the annotation from old_keystroke if provided. (optional, default `null`)
+*   `new_annotation` **[string][107]** use it instead of the annotation from old\_keystroke if provided. (optional, default `null`)
 
 ## vmap
 
@@ -250,7 +250,7 @@ Map a key sequence to another in visual mode.
 *   `new_keystroke` **[string][107]** a key sequence to replace
 *   `old_keystroke` **[string][107]** a key sequence to be replaced
 *   `domain` **regex** a Javascript regex pattern to identify the domains that this mapping works. (optional, default `null`)
-*   `new_annotation` **[string][107]** use it instead of the annotation from old_keystroke if provided. (optional, default `null`)
+*   `new_annotation` **[string][107]** use it instead of the annotation from old\_keystroke if provided. (optional, default `null`)
 
 ## vunmap
 
@@ -274,7 +274,7 @@ Map a key sequence to another in lurk mode.
 *   `new_keystroke` **[string][107]** a key sequence to replace
 *   `old_keystroke` **[string][107]** a key sequence to be replaced
 *   `domain` **regex** a Javascript regex pattern to identify the domains that this mapping works. (optional, default `null`)
-*   `new_annotation` **[string][107]** use it instead of the annotation from old_keystroke if provided. (optional, default `null`)
+*   `new_annotation` **[string][107]** use it instead of the annotation from old\_keystroke if provided. (optional, default `null`)
 
 ## addSearchAlias
 
@@ -333,6 +333,173 @@ Search selected with.
 
 ```javascript
 searchSelectedWith('https://translate.google.com/?hl=en#auto/en/');
+```
+
+## RUNTIME
+
+Call background `action` with `args`, the `callback` will be executed with response from background.
+
+### Parameters
+
+*   `action` **[string][107]** a background action to be called.
+*   `args` **[object][109]** the parameters to be passed to the background action.
+*   `callback` **[function][108]** a function to be executed with the result from the background action.
+
+### Examples
+
+```javascript
+RUNTIME('getTabs', {queryInfo: {currentWindow: true}}, response => {
+  console.log(response);
+});
+```
+
+## aceVimMap
+
+Map the key sequence `lhs` to `rhs` for mode `ctx` in ACE editor.
+
+### Parameters
+
+*   `lhs` **[string][107]** a key sequence to replace
+*   `rhs` **[string][107]** a key sequence to be replaced
+*   `ctx` **[string][107]** a mode such as `insert`, `normal`.
+
+### Examples
+
+```javascript
+aceVimMap('J', ':bn', 'normal');
+```
+
+## addVimMapKey
+
+Add map key in ACE editor.
+
+### Parameters
+
+*   `objects` **[object][109]** multiple objects to define key map in ACE, see more from [ace/keyboard/vim.js][112]
+
+### Examples
+
+```javascript
+addVimMapKey(
+    {
+        keys: 'n',
+        type: 'motion',
+        motion: 'moveByCharacters',
+        motionArgs: {
+            forward: false
+        }
+    },
+
+    {
+        keys: 'e',
+        type: 'motion',
+        motion: 'moveByLines',
+        motionArgs: {
+            forward: true,
+            linewise: true
+        }
+    }
+);
+```
+
+## getBrowserName
+
+Get current browser name
+
+Returns **[string][107]** "Chrome" | "Firefox" | "Safari"
+
+## Front.showBanner
+
+Show message in banner.
+
+### Parameters
+
+*   `msg` **[string][107]** the message to be displayed in banner.
+*   `timeout` **[number][113]** milliseconds after which the banner will disappear. (optional, default `1600`)
+
+### Examples
+
+```javascript
+Front.showBanner(window.location.href);
+```
+
+## Front.showPopup
+
+Show message in popup.
+
+### Parameters
+
+*   `msg` **[string][107]** the message to be displayed in popup.
+
+### Examples
+
+```javascript
+Front.showPopup(window.location.href);
+```
+
+## isElementPartiallyInViewport
+
+Check whether an element is in viewport.
+
+### Parameters
+
+*   `el` **[Element][114]** the element to be checked.
+*   `ignoreSize` **[boolean][111]** whether to ignore size of the element, otherwise the element must be with size 4\*4. (optional, default `false`)
+
+Returns **[boolean][111]**&#x20;
+
+## getLargeElements
+
+Get large elements that are currently visible in the viewport.
+A large element is defined as one that takes up a significant portion of the viewport.
+
+### Parameters
+
+*   `minWidth` **[number][113]** Minimum width as a fraction of viewport width (0.0 to 1.0) (optional, default `0.3`)
+*   `minHeight` **[number][113]** Minimum height as a fraction of viewport height (0.0 to 1.0) (optional, default `0.3`)
+
+### Examples
+
+```javascript
+// Get elements that are at least 30% of viewport dimensions
+var largeElements = getLargeElements();
+
+// Get elements that are at least 50% of viewport dimensions
+var veryLargeElements = getLargeElements(0.5, 0.5);
+```
+
+Returns **[Array][110]<[Element][114]>** Array of large visible elements
+
+## getClickableElements
+
+Get all clickable elements. SurfingKeys has its own logic to identify clickable elements, such as a `HTMLAnchorElement` or elements with cursor as pointer. This function provides two parameters to identify those clickable elements that SurfingKeys failed to identify.
+
+### Parameters
+
+*   `selectorString` **[string][107]** extra css selector of those clickable elements.
+*   `pattern` **regex** a regular expression that matches text of the clickable elements.
+
+### Examples
+
+```javascript
+var elms = getClickableElements("[rel=link]", /click this/);
+```
+
+Returns **[array][110]** array of clickable elements.
+
+## tabOpenLink
+
+Open links in new tabs.
+
+### Parameters
+
+*   `str` **[string][107]** links to be opened, the links should be split by `\n` if there are more than one.
+*   `simultaneousness` **[number][113]** how many tabs will be opened simultaneously, the rest will be queued and opened later whenever a tab is closed. (optional, default `5`)
+
+### Examples
+
+```javascript
+tabOpenLink('https://github.com/brookhong/Surfingkeys')
 ```
 
 ## Clipboard.read
@@ -397,7 +564,7 @@ The default `onHintKey` implementation.
 
 ### Parameters
 
-*   `element` **[HTMLElement][112]** the element for which the pressed hint is targeted.
+*   `element` **[HTMLElement][115]** the element for which the pressed hint is targeted.
 
 ### Examples
 
@@ -446,7 +613,7 @@ mapkey('yA', '#7Copy a link URL to the clipboard', function() {
 });
 ```
 
-Returns **[Promise][113]** which will be resolved how many hints are created.
+Returns **[Promise][116]** which will be resolved how many hints are created.
 
 ## Hints.style
 
@@ -470,7 +637,7 @@ Enter PassThrough mode.
 
 ### Parameters
 
-*   `timeout` **[number][114]?** how many milliseconds to linger in PassThrough mode, to ignore it will stay in PassThrough mode until an Escape key is pressed.
+*   `timeout` **[number][113]?** how many milliseconds to linger in PassThrough mode, to ignore it will stay in PassThrough mode until an Escape key is pressed.
 
 ## Normal.scroll
 
@@ -518,7 +685,7 @@ Launch the vim editor.
 
 ### Parameters
 
-*   `element` **[HTMLElement][112]** the target element which the vim editor is launched for, this parameter can also be a string, which will be used as default content in vim editor.
+*   `element` **[HTMLElement][115]** the target element which the vim editor is launched for, this parameter can also be a string, which will be used as default content in vim editor.
 *   `onWrite` **[function][108]** a callback function to be executed on written back from vim editor.
 *   `type` **[string][107]** the type for the vim editor, which can be `url`, if not provided, it will be tag name of the target element. (optional, default `null`)
 *   `useNeovim` **[boolean][111]** the vim editor will be the embeded JS implementation, if `useNeovim` is true, neovim will be used through natvie messaging. (optional, default `false`)
@@ -565,180 +732,13 @@ mapkey('ou', '#8Open AWS services', function() {
 
 ## Front.registerInlineQuery
 
-*   **See**: [example][115].
+*   **See**: [example][117].
 
 Register an inline query.
 
 ### Parameters
 
 *   `args` **[object][109]** `url`: string or function, the dictionary service url or a function to return the dictionary service url, `parseResult`: function, a function to parse result from dictionary service and return a HTML string to render explanation, `headers`: object\[optional], in case your dictionary service needs authentication.
-
-## RUNTIME
-
-Call background `action` with `args`, the `callback` will be executed with response from background.
-
-### Parameters
-
-*   `action` **[string][107]** a background action to be called.
-*   `args` **[object][109]** the parameters to be passed to the background action.
-*   `callback` **[function][108]** a function to be executed with the result from the background action.
-
-### Examples
-
-```javascript
-RUNTIME('getTabs', {queryInfo: {currentWindow: true}}, response => {
-  console.log(response);
-});
-```
-
-## aceVimMap
-
-Map the key sequence `lhs` to `rhs` for mode `ctx` in ACE editor.
-
-### Parameters
-
-*   `lhs` **[string][107]** a key sequence to replace
-*   `rhs` **[string][107]** a key sequence to be replaced
-*   `ctx` **[string][107]** a mode such as `insert`, `normal`.
-
-### Examples
-
-```javascript
-aceVimMap('J', ':bn', 'normal');
-```
-
-## addVimMapKey
-
-Add map key in ACE editor.
-
-### Parameters
-
-*   `objects` **[object][109]** multiple objects to define key map in ACE, see more from [ace/keyboard/vim.js][116]
-
-### Examples
-
-```javascript
-addVimMapKey(
-    {
-        keys: 'n',
-        type: 'motion',
-        motion: 'moveByCharacters',
-        motionArgs: {
-            forward: false
-        }
-    },
-
-    {
-        keys: 'e',
-        type: 'motion',
-        motion: 'moveByLines',
-        motionArgs: {
-            forward: true,
-            linewise: true
-        }
-    }
-);
-```
-
-## getBrowserName
-
-Get current browser name
-
-Returns **[string][107]** "Chrome" | "Firefox" | "Safari"
-
-## Front.showBanner
-
-Show message in banner.
-
-### Parameters
-
-*   `msg` **[string][107]** the message to be displayed in banner.
-*   `timeout` **[number][114]** milliseconds after which the banner will disappear. (optional, default `1600`)
-
-### Examples
-
-```javascript
-Front.showBanner(window.location.href);
-```
-
-## Front.showPopup
-
-Show message in popup.
-
-### Parameters
-
-*   `msg` **[string][107]** the message to be displayed in popup.
-
-### Examples
-
-```javascript
-Front.showPopup(window.location.href);
-```
-
-## isElementPartiallyInViewport
-
-Check whether an element is in viewport.
-
-### Parameters
-
-*   `el` **[Element][117]** the element to be checked.
-*   `ignoreSize` **[boolean][111]** whether to ignore size of the element, otherwise the element must be with size 4\*4. (optional, default `false`)
-
-Returns **[boolean][111]** 
-
-## getLargeElements
-
-Get large elements that are currently visible in the viewport.
-A large element is defined as one that takes up a significant portion of the viewport.
-
-### Parameters
-
-*   `minWidth` **[number][114]** Minimum width as a fraction of viewport width (0.0 to 1.0) (optional, default `0.3`)
-*   `minHeight` **[number][114]** Minimum height as a fraction of viewport height (0.0 to 1.0) (optional, default `0.3`)
-
-### Examples
-
-```javascript
-// Get elements that are at least 30% of viewport dimensions
-var largeElements = getLargeElements();
-
-// Get elements that are at least 50% of viewport dimensions
-var veryLargeElements = getLargeElements(0.5, 0.5);
-```
-
-Returns **[Array][110]<[Element][117]>** Array of large visible elements
-
-## getClickableElements
-
-Get all clickable elements. SurfingKeys has its own logic to identify clickable elements, such as a `HTMLAnchorElement` or elements with cursor as pointer. This function provides two parameters to identify those clickable elements that SurfingKeys failed to identify.
-
-### Parameters
-
-*   `selectorString` **[string][107]** extra css selector of those clickable elements.
-*   `pattern` **regex** a regular expression that matches text of the clickable elements.
-
-### Examples
-
-```javascript
-var elms = getClickableElements("[rel=link]", /click this/);
-```
-
-Returns **[array][110]** array of clickable elements.
-
-## tabOpenLink
-
-Open links in new tabs.
-
-### Parameters
-
-*   `str` **[string][107]** links to be opened, the links should be split by `\n` if there are more than one.
-*   `simultaneousness` **[number][114]** how many tabs will be opened simultaneously, the rest will be queued and opened later whenever a tab is closed. (optional, default `5`)
-
-### Examples
-
-```javascript
-tabOpenLink('https://github.com/brookhong/Surfingkeys')
-```
 
 [1]: #mapkey
 
@@ -814,143 +814,143 @@ tabOpenLink('https://github.com/brookhong/Surfingkeys')
 
 [37]: #examples-6
 
-[38]: #clipboardread
+[38]: #runtime
 
 [39]: #parameters-15
 
 [40]: #examples-7
 
-[41]: #clipboardwrite
+[41]: #acevimmap
 
 [42]: #parameters-16
 
 [43]: #examples-8
 
-[44]: #hintssetnumeric
+[44]: #addvimmapkey
 
-[45]: #examples-9
+[45]: #parameters-17
 
-[46]: #hintssetcharacters
+[46]: #examples-9
 
-[47]: #parameters-17
+[47]: #getbrowsername
 
-[48]: #examples-10
+[48]: #frontshowbanner
 
-[49]: #hintsdispatchmouseclick
+[49]: #parameters-18
 
-[50]: #parameters-18
+[50]: #examples-10
 
-[51]: #examples-11
+[51]: #frontshowpopup
 
-[52]: #hintsclick
+[52]: #parameters-19
 
-[53]: #parameters-19
+[53]: #examples-11
 
-[54]: #examples-12
+[54]: #iselementpartiallyinviewport
 
-[55]: #hintscreate
+[55]: #parameters-20
 
-[56]: #parameters-20
+[56]: #getlargeelements
 
-[57]: #examples-13
+[57]: #parameters-21
 
-[58]: #hintsstyle
+[58]: #examples-12
 
-[59]: #parameters-21
+[59]: #getclickableelements
 
-[60]: #examples-14
+[60]: #parameters-22
 
-[61]: #normalpassthrough
+[61]: #examples-13
 
-[62]: #parameters-22
+[62]: #tabopenlink
 
-[63]: #normalscroll
+[63]: #parameters-23
 
-[64]: #parameters-23
+[64]: #examples-14
 
-[65]: #normalfeedkeys
+[65]: #clipboardread
 
 [66]: #parameters-24
 
-[67]: #normaljumpvimark
+[67]: #examples-15
 
-[68]: #parameters-25
+[68]: #clipboardwrite
 
-[69]: #visualstyle
+[69]: #parameters-25
 
-[70]: #parameters-26
+[70]: #examples-16
 
-[71]: #examples-15
+[71]: #hintssetnumeric
 
-[72]: #frontshoweditor
+[72]: #examples-17
 
-[73]: #parameters-27
+[73]: #hintssetcharacters
 
-[74]: #examples-16
+[74]: #parameters-26
 
-[75]: #frontopenomnibar
+[75]: #examples-18
 
-[76]: #parameters-28
+[76]: #hintsdispatchmouseclick
 
-[77]: #examples-17
+[77]: #parameters-27
 
-[78]: #frontregisterinlinequery
+[78]: #examples-19
 
-[79]: #parameters-29
+[79]: #hintsclick
 
-[80]: #runtime
+[80]: #parameters-28
 
-[81]: #parameters-30
+[81]: #examples-20
 
-[82]: #examples-18
+[82]: #hintscreate
 
-[83]: #acevimmap
+[83]: #parameters-29
 
-[84]: #parameters-31
+[84]: #examples-21
 
-[85]: #examples-19
+[85]: #hintsstyle
 
-[86]: #addvimmapkey
+[86]: #parameters-30
 
-[87]: #parameters-32
+[87]: #examples-22
 
-[88]: #examples-20
+[88]: #normalpassthrough
 
-[89]: #getbrowsername
+[89]: #parameters-31
 
-[90]: #frontshowbanner
+[90]: #normalscroll
 
-[91]: #parameters-33
+[91]: #parameters-32
 
-[92]: #examples-21
+[92]: #normalfeedkeys
 
-[93]: #frontshowpopup
+[93]: #parameters-33
 
-[94]: #parameters-34
+[94]: #normaljumpvimark
 
-[95]: #examples-22
+[95]: #parameters-34
 
-[96]: #iselementpartiallyinviewport
+[96]: #visualstyle
 
 [97]: #parameters-35
 
-[98]: #getlargeelements
+[98]: #examples-23
 
-[99]: #parameters-36
+[99]: #frontshoweditor
 
-[100]: #examples-23
+[100]: #parameters-36
 
-[101]: #getclickableelements
+[101]: #examples-24
 
-[102]: #parameters-37
+[102]: #frontopenomnibar
 
-[103]: #examples-24
+[103]: #parameters-37
 
-[104]: #tabopenlink
+[104]: #examples-25
 
-[105]: #parameters-38
+[105]: #frontregisterinlinequery
 
-[106]: #examples-25
+[106]: #parameters-38
 
 [107]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
 
@@ -962,14 +962,14 @@ tabOpenLink('https://github.com/brookhong/Surfingkeys')
 
 [111]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
 
-[112]: https://developer.mozilla.org/docs/Web/HTML/Element
+[112]: https://github.com/ajaxorg/ace/blob/ec450c03b51aba3724cf90bb133708078d1f3de6/lib/ace/keyboard/vim.js#L927-L1099
 
-[113]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[113]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
 
-[114]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number
+[114]: https://developer.mozilla.org/docs/Web/API/Element
 
-[115]: https://github.com/brookhong/Surfingkeys/wiki/Register-inline-query
+[115]: https://developer.mozilla.org/docs/Web/HTML/Element
 
-[116]: https://github.com/ajaxorg/ace/blob/ec450c03b51aba3724cf90bb133708078d1f3de6/lib/ace/keyboard/vim.js#L927-L1099
+[116]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
-[117]: https://developer.mozilla.org/docs/Web/API/Element
+[117]: https://github.com/brookhong/Surfingkeys/wiki/Register-inline-query

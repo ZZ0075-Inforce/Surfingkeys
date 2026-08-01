@@ -1,6 +1,6 @@
 # 01 — `.github/` 底下三個已失去對象的檔案
 
-Status: ready-for-agent
+Status: resolved
 
 ## 問題
 
@@ -23,3 +23,14 @@ Status: ready-for-agent
 ## 為什麼還沒做
 
 發現於 README 繁中化期間（2026-08-02）。當時的範圍決定是「只清與 README 直接同源的殘留」，這三個不同源，所以留到這裡。
+
+## Comments
+
+**2026-08-02** — 三個都已刪除，`.github/` 目錄隨之消失。
+
+刪除前用 `gh run list` 確認了實際狀況，兩個 workflow 都不是單純的無害殘留：
+
+- **Node CI 一直是失敗的**（最近一次 2026-07-31 push 觸發，failure）。它跑 Node 12.x／14.x，用的是已棄用的 `actions/checkout@v1`／`setup-node@v1`，而且 `npm run build` 在 Linux 上會跑到 `npm test`——那裡有 7 個上游既有的失敗。留著只會在每次 push 到 master 時再失敗一次
+- **Stale Issue Handler 每天 03:05 UTC 空轉**一次。Issues 已關閉，它什麼都處理不到，但仍然消耗 Actions 額度
+
+`CLAUDE.md` 的分歧清單已補上這三個檔案——上游改動它們會產生 delete/modify 衝突，解法固定為選擇刪除。

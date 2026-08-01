@@ -1,6 +1,6 @@
 # 03 — `build:doc` 輸出 `docs/api.md`，但 git 追蹤的是 `docs/API.md`
 
-Status: needs-triage
+Status: resolved
 
 ## 問題
 
@@ -28,3 +28,11 @@ Windows 與 macOS 的檔案系統預設不分大小寫，所以在這兩個平�
 ## 為什麼還沒做
 
 發現於 README 繁中化期間（2026-08-02）盤點 `docs/` 時。屬於上游 bug，依 `CLAUDE.md` 的方針不主動接。
+
+## Comments
+
+**2026-08-02** — 採第一個修法：`package.json` 的 `build:doc` 輸出路徑改為 `docs/API.md`，對齊 git 追蹤的檔名。
+
+選它而不是把追蹤檔改名的理由：改一個字元，而且 `README.md` 的連結本來就指向 `docs/API.md`，不必連帶修改。
+
+**副作用**：跑了一次 `npm run build:doc` 驗證，發現倉庫裡那份 `API.md` 是舊版 `documentation` 套件產生的——重新產生後有 308 行差異。已確認**41 個 API 完全相同，只是排列順序不同**，沒有任何遺失。一併提交，否則往後每次跑 `build:doc` 都會留下一份 308 行的髒 diff。
