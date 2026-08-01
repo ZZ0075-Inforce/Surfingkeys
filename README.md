@@ -21,15 +21,15 @@ npm install
 npm run build:dev
 ```
 
-然後在 `chrome://extensions` 開啟開發人員模式 → 「載入未封裝項目」→ 選 `dist/dev/chrome`。
+然後在 `chrome://extensions` 開啟開發人員模式 → 「載入未封裝項目」→ 選 `dist\development\chrome`。
 
 自動更新的另外兩條路（自架 `update_url`、Chrome Web Store 私人發布）見 [docs/distribution.md](./docs/distribution.md)，尚未選定。
 
 ## 建置
 
 ```powershell
-npm run build:dev     # 開發版打包到 dist/dev/<browser>/
-npm run build:prod    # 正式版
+npm run build:dev     # 開發版打包到 dist/development/<browser>/
+npm run build:prod    # 正式版打包到 dist/production/<browser>/
 npm run build:doc     # 從 JSDoc 產生 API 文件
 npm test              # jest
 ```
