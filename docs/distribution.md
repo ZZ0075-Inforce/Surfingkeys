@@ -92,9 +92,15 @@ npm run build:prod
 # 3. commit 版號
 git add package.json ; git commit -m "release: 1.18.0.2" ; git push
 
-# 4. 發 release
-gh release create v1.18.0.2 dist/production/chrome/sk.zip --title "1.18.0.2" --notes "..."
+# 4. 發 release —— --repo 不能省，理由見下
+gh release create v1.18.0.2 dist/production/chrome/sk.zip `
+  --repo ZZ0075-Inforce/Surfingkeys `
+  --title "1.18.0.2" --notes "..."
 ```
+
+> ⚠️ **`gh` 會把 release 發到上游去。** 加了 `upstream` remote 之後，`gh` 依慣例把名為 `upstream` 的 remote 當成 base repo，於是所有 `gh` 指令預設指向 `brookhong/Surfingkeys`。發第一版時就踩到了，而且錯誤訊息是誤導的——它說 `"workflow" scope may be required`，實際上權杖有那個 scope，真正的原因是在**別人的倉庫**沒有寫入權。
+>
+> 已經跑過 `gh repo set-default ZZ0075-Inforce/Surfingkeys` 把預設釘死（存在 `.git/config`，換機器要重跑）。保險起見指令仍明寫 `--repo`。
 
 ### 第二台機器怎麼裝
 
