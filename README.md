@@ -136,6 +136,23 @@ settings.theme = `
 `;
 ```
 
+### 不在這張表裡的設定
+
+上表是**能寫在設定頁 JS 裡**的設定。另有一類只存在 `chrome.storage`、**寫在設定頁沒有用**——它們得靠快捷鍵或設定頁的 UI 元件來改。
+
+原因在 `src/background/start.js:1352`：設定頁的 JS 是以 `scope: "snippets"` 送到 background 的，而那裡只會採納 background `conf` 物件已有的鍵，其餘**靜默丟棄**。
+
+目前唯一會讓人踩到的是 **PDF 檢視器**：
+
+| 做什麼 | 怎麼做 |
+| --- | --- |
+| 關掉 Surfingkeys 的 PDF 檢視器，改用 Chrome 原生的 | 開一份 PDF，按 `;s` |
+| 再開回來 | 在原生檢視器的 PDF 上按 `;s` |
+
+`;s` 會依你當下在哪決定方向，並把結果存起來套用到之後所有 PDF。**不要寫 `settings.noPdfViewer = 1`**，那樣沒有作用。
+
+其餘同類的（`blocklist`、`marks`、`sessions`、瀏覽記錄、Proxy 設定）都是內部狀態或由 popup／設定頁的 UI 管理，不需要手動設。
+
 ## Credits
 
 上游作者 [brookhong](https://github.com/brookhong)，以及打包進產物的第三方套件：

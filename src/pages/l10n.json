@@ -908,6 +908,8 @@
     "Open recently closed URL": "開啟最近關閉的 URL",
     "Open selected link or link from clipboard": "開啟選取的連結，或剪貼簿中的連結",
     "Open vim editor for current input": "以 vim 編輯器編輯目前輸入框",
+    "PDF viewer disabled.": "已停用 PDF 檢視器。",
+    "PDF viewer enabled.": "已啟用 PDF 檢視器。",
     "Page Navigation": "頁面導覽",
     "Paste html on current page": "在目前頁面貼上 HTML",
     "Preview markdown": "預覽 Markdown",
