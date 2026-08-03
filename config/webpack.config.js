@@ -66,9 +66,15 @@ function modifyManifest(browser, mode, buffer) {
         delete manifest.browser_action;
         delete manifest.content_security_policy;
 
-        if (mode === "development") {
-            manifest.key = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAneIRqYRqG/0RoYzpWoyeeO8KxxvWZvIabABbeQyHQ2PFOf81j/O5J28HGAEQJ56AptKMTcTeG2qZga9B2u9k98OmRcGp8BDco6fh1vD6/x0fWfehPeub5IcEcQmCd1lBuVa8AtUqV3C+He5rS4g8dB8g8GRlSPPSiDSVNMv+iwKAk7TbM3TKz6DyFO8eCtWXr6wJCcYeJA+Mub7o8DKIHKgv8XH8+GbJGjeeIUBU7mlGlyS7ivdsG1V6D2/Ldx0O1e6sRn7f9jiC4Xy1N+zgZ7BshYbnlbwedomg1d5kuo5m4rS+8BgTchPPkhkvEs62MI4e+fmQd0oGgs7PtMSrTwIDAQAb";
-        }
+        // 這是公鑰，決定 extension ID。dev 與 prod 都要帶同一把，兩台機器
+        // 才會拿到相同的 ID——chrome.storage.sync 是按 extension ID 分區的，
+        // ID 不同設定就同步不過去。上游只在 development 帶這個欄位。
+        //
+        // 代價：同一台機器不能同時安裝 dev 與 release 版（ID 撞號）。這正是
+        // 想要的——開發機用 dev、第二台用 release，兩邊共用設定。
+        //
+        // 日後若改走 Chrome Web Store，要把這個欄位拿掉——CWS 自己指派 ID。
+        manifest.key = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAneIRqYRqG/0RoYzpWoyeeO8KxxvWZvIabABbeQyHQ2PFOf81j/O5J28HGAEQJ56AptKMTcTeG2qZga9B2u9k98OmRcGp8BDco6fh1vD6/x0fWfehPeub5IcEcQmCd1lBuVa8AtUqV3C+He5rS4g8dB8g8GRlSPPSiDSVNMv+iwKAk7TbM3TKz6DyFO8eCtWXr6wJCcYeJA+Mub7o8DKIHKgv8XH8+GbJGjeeIUBU7mlGlyS7ivdsG1V6D2/Ldx0O1e6sRn7f9jiC4Xy1N+zgZ7BshYbnlbwedomg1d5kuo5m4rS+8BgTchPPkhkvEs62MI4e+fmQd0oGgs7PtMSrTwIDAQAb";
     }
 
     // pretty print to JSON with two spaces

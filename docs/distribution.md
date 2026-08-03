@@ -2,11 +2,18 @@
 
 這份文件記錄這個 fork 可以怎麼裝進瀏覽器、怎麼更新。
 
-> **已選定：[選項一 — 載入未封裝](#選項一載入未封裝)**（2026-08-02）
+> **已選定：載入未封裝，兩台機器**（2026-08-03 更新）
 >
-> 單機自用，不需要自動更新——更新就是 `git pull` + `npm run build:dev` + 到 `chrome://extensions` 按重新載入。
+> | 機器 | 怎麼裝 | 怎麼更新 |
+> | --- | --- | --- |
+> | 開發機 | 從原始碼 `npm run build:dev` | `git pull` → rebuild → 按重新載入 |
+> | 第二台 | 下載 [GitHub Release](#發佈-github-release給第二台機器) 的 `sk.zip` 解壓 | 下載新版 zip 覆蓋 → 按重新載入 |
 >
-> 另外兩個選項保留在下方當參考。**改用第三個的時機是「開始有第二台機器要同步」**：它省掉私鑰保管、XML 維護、登錄檔操作全部，代價只有第一次的審查等待。
+> **設定會自己同步，不需要處理。** `src/background/chrome.js:13` 的 `loadRawSettings` 同時寫 `chrome.storage.local` 與 `chrome.storage.sync`，載入時比對 `savedAt` 取較新的那份再回寫另一邊。前提是兩台登入同一個 Chrome 帳號、且 **extension ID 相同**——`manifest.key` 寫死在 `config/webpack.config.js`，dev 與 prod 都帶同一把，所以 ID 固定是 `aajlcoiaogpknhgninhopncaldipjdnp`。
+>
+> ⚠️ 同步是**整包最後寫入的贏**，不是逐鍵合併。兩台都改設定的話，後存的會蓋掉另一台。
+>
+> 自架 `update_url` 與 CWS 私人發布保留在下方當參考。**改用 CWS 的時機是「手動下載 zip 開始嫌煩」**——它有自動更新，代價是 US$5 與每次發版的審查等待。
 
 先講一個貫穿全文的限制：**Chrome 在 Windows 與 macOS 封鎖非 Chrome Web Store 來源的 `.crx` 安裝**。把 crx 拖進 `chrome://extensions` 會被直接擋掉。所以「自己 host 一個 crx 讓別人點連結安裝」這件事在 Windows 上是行不通的，繞過的方式只有企業政策。
 
@@ -57,6 +64,51 @@ npm run build:dev
 ```powershell
 $env:browser="firefox"; npm run build:dev
 ```
+
+---
+
+## 發佈 GitHub Release（給第二台機器）
+
+第二台機器不裝 node/npm，改為下載預先建好的 zip。**這不是自動更新**——每次發版第二台都要手動下載一次。
+
+### 版號規則
+
+`<上游版號>.<fork 修訂>`，例如 `1.18.0.1`。
+
+- Chrome 的 `manifest.version` 只接受 **1–4 段數字**，所以 `1.18.0-tw.1` 這種 semver 前置標籤**不能用**
+- 第四段編碼「基於哪個上游版本」，正是這個 fork 最需要記住的資訊。上游跳到 1.19.0 就變 `1.19.0.1`
+- 不是合法 semver，但這個套件不會發佈到 npm，本地指令（`npm run` / `npm pkg`）都正常
+- 版號來源是 `package.json` 的 `version`（`config/webpack.config.js:13` 是 `manifest.version = package.version`）
+
+### 發版步驟
+
+```powershell
+# 1. 改版號
+npm pkg set version=1.18.0.2
+
+# 2. 建置（sk.zip 由 FileManagerPlugin 自動產生在建置目錄裡）
+npm run build:prod
+
+# 3. commit 版號
+git add package.json ; git commit -m "release: 1.18.0.2" ; git push
+
+# 4. 發 release
+gh release create v1.18.0.2 dist/production/chrome/sk.zip --title "1.18.0.2" --notes "..."
+```
+
+### 第二台機器怎麼裝
+
+1. 下載 release 的 `sk.zip`，解壓到一個**固定**的資料夾（例如 `D:\ext\surfingkeys`）——之後更新要覆蓋同一個位置，路徑換了 Chrome 會當成另一個擴充
+2. `chrome://extensions` → 開發人員模式 → 載入未封裝 → 選那個資料夾
+3. 到該擴充的詳細頁打開「允許使用者指令碼」，否則 `userScripts` 相關功能靜默失效
+4. 更新時：下載新 zip 覆蓋解壓 → `chrome://extensions` 按重新載入 → **再重新整理網頁**
+
+### 注意事項
+
+- **`manifest.key` 現在 dev 與 prod 都會帶**（`config/webpack.config.js`），這樣兩台的 extension ID 才一致、設定才同步得了。上游只在 development 帶
+- 代價：**同一台機器不能同時安裝 dev 與 release 版**，ID 會撞號。開發機用 dev、第二台用 release
+- 日後若改走 CWS，要把 `manifest.key` 拿掉——CWS 自己指派 ID，屆時現有設定得手動搬一次（設定頁複製文字貼過去）
+- `sk.zip` 是 `FileManagerPlugin`（`webpack.config.js:139`）在 production 模式產生的，**只有 `build:prod` 有**，`build:dev` 不會產生
 
 ---
 

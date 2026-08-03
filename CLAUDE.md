@@ -60,6 +60,7 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 | `README_CN.md` | **已刪除**。上游改動它會產生 delete/modify 衝突，一律選擇刪除 |
 | `.github/` 整個目錄 | **已刪除**：`FUNDING.yml`（與移除捐款區塊同源）、`ISSUE_TEMPLATE/bug_report.md`（Issues 已關閉）、`workflows/nodejs.yml`（跑 Node 12／14，一直是失敗的）、`workflows/stale.yml`（每天空轉）|
 | `config/jest/testServer.js` | `spawn` 加 `shell: true`，否則 Windows 找不到 `npm.cmd` |
+| `config/webpack.config.js` | `manifest.key` 從「只在 development」改為 dev／prod 都帶，兩台機器的 extension ID 才一致 |
 | `package.json` | 三個上游建置缺陷的修復，外加 `homepage` 改指本 fork，見下 |
 
 刻意**保留**指向上游的連結：`start.html` 的 FAQ 與 `front.js` 的 Register-inline-query（都指向上游 wiki），以及 `README.md` 裡指向上游完整功能說明的那一條——本 fork 不會重寫那些內容，移除等於自斷文件。
@@ -82,9 +83,14 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 
 ## 安裝與更新
 
-**已選定「載入未封裝」**——單機自用，不需要自動更新。更新流程是 `git pull` → `npm run build:dev` → `chrome://extensions` 按重新載入 → **再重新整理網頁**（content script 是頁面載入時注入的）。
+**已選定「載入未封裝」，兩台機器**：
 
-另外兩條路（自架 `update_url` / CWS 私人發布）保留在 `docs/distribution.md` 當參考，改用的時機是開始有第二台機器要同步。
+- **開發機**——從原始碼建置。`git pull` → `npm run build:dev` → `chrome://extensions` 按重新載入 → **再重新整理網頁**（content script 是頁面載入時注入的）
+- **第二台**——下載 GitHub Release 的 `sk.zip` 解壓後載入未封裝，不裝 node/npm
+
+設定靠 `chrome.storage.sync` 自動同步，**前提是 extension ID 相同**——所以 `manifest.key` 在 `config/webpack.config.js` 改為 dev 與 prod 都帶（上游只在 development 帶）。代價是同一台機器不能同時裝 dev 與 release 版。
+
+發版步驟、版號規則（`<上游版號>.<fork 修訂>`）與第二台的安裝方式詳見 `docs/distribution.md`。
 
 `src/manifest.json` 雖然是 MV2，但 `config/webpack.config.js` 打包時會把 chromium 分支改寫成 MV3——**Chrome 拿到的是 MV3**。
 
