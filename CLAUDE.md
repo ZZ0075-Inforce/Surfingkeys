@@ -13,7 +13,7 @@
 
 ### 介面字串
 
-字串表在 `src/pages/l10n.json`，頂層以語言標籤分組，目前有 `zh-CN`、`ru-RU`、`ko-Kr`。繁中要新增 `zh-TW` 區塊。
+字串表在 `src/pages/l10n.json`，頂層以語言標籤分組，目前有 `zh-CN`、`ru-RU`、`ko-Kr`，以及本 fork 新增的 `zh-TW` 區塊（253 條，附加在檔尾）。
 
 查表邏輯在 `src/content_scripts/common/utils.js:772` 的 `initL10n()`，三件事要記得：
 
@@ -60,8 +60,10 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 | `README_CN.md` | **已刪除**。上游改動它會產生 delete/modify 衝突，一律選擇刪除 |
 | `.github/` 整個目錄 | **已刪除**：`FUNDING.yml`（與移除捐款區塊同源）、`ISSUE_TEMPLATE/bug_report.md`（Issues 已關閉）、`workflows/nodejs.yml`（跑 Node 12／14，一直是失敗的）、`workflows/stale.yml`（每天空轉）|
 | `config/jest/testServer.js` | `spawn` 加 `shell: true`，否則 Windows 找不到 `npm.cmd` |
+| `config/jest/afterEnv.js` | 補 `TextEncoder`／`TextDecoder` 全域（jsdom 沒有，`aws4fetch` 載入時需要） |
+| `tests/content_scripts/common/normal.test.js` | mock 補上 `chrome.runtime.getURL`（`insert.js` 呼叫的是它） |
 | `config/webpack.config.js` | `manifest.key` 從「只在 development」改為 dev／prod 都帶，兩台機器的 extension ID 才一致 |
-| `package.json` | 三個上游建置缺陷的修復，外加 `homepage` 改指本 fork，見下 |
+| `package.json` | 三個上游建置缺陷的修復，另外 `build:doc` 輸出檔名由 `docs/api.md` 改成 `docs/API.md`（與實際檔名一致），見下 |
 
 刻意**保留**指向上游的連結：`start.html` 的 FAQ 與 `front.js` 的 Register-inline-query（都指向上游 wiki），以及 `README.md` 裡指向上游完整功能說明的那一條——本 fork 不會重寫那些內容，移除等於自斷文件。
 
@@ -77,7 +79,7 @@ git log --oneline HEAD..upstream/master    # 先看有什麼
 
 - `npm test` — 跑 jest。**目前 133 通過、1 失敗、1 todo**。唯一的失敗是 `markdown.test.js` 的 hints 那條，上游既有、已確認與本 fork 無關，診斷記在 `.scratch/fork-housekeeping/issues/04`。改動後要看的是這個數字有沒有變差
 - `npm run build:dev` / `npm run build:prod` — webpack 打包到 `dist/<mode>/<browser>/`
-- `npm run build:doc` — 從 JSDoc 產生 `docs/api.md`
+- `npm run build:doc` — 從 JSDoc 產生 `docs/API.md`。**不提交重新產生的 API.md**：新版 documentation 套件會整份重排（內容相同、順序不同），上游改 API.md 必衝突；`docs/API.md` 維持上游版
 
 `npm run build` 在 Windows 會失敗——它第一步跑 `npm run clean`（`rm -rf dist/*`），npm 走 cmd.exe 沒有 `rm`。用 `build:dev` / `build:prod`。
 

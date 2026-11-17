@@ -44,7 +44,7 @@ npm test              # jest
 
 **這份 README 不重複上游的功能說明。**
 
-- 按 `?` 叫出說明 popover——**已完整繁中化**，是查按鍵最快的地方
+- 按 `?` 叫出說明 popover——是查按鍵最快的地方。繁中化範圍：`l10n` 表涵蓋說明 popover、設定頁、工具列 popup、新分頁；執行期提示訊息（banner、hints 標籤等）與 manifest 快捷鍵說明屬上游核心檔，維持英文
 - 新分頁有繁中的快速上手清單
 - 完整的功能敘述見[上游 README](https://github.com/brookhong/Surfingkeys/blob/master/README.md)（英文）
 - 自訂設定的 API（`mapkey`、`map`、`unmap`…）見 [docs/API.md](./docs/API.md)

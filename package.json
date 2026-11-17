@@ -25,7 +25,7 @@
   "bugs": {
     "url": "https://github.com/brookhong/Surfingkeys/issues"
   },
-  "homepage": "https://github.com/ZZ0075-Inforce/Surfingkeys#readme",
+  "homepage": "https://github.com/brookhong/Surfingkeys#readme",
   "devDependencies": {
     "@babel/plugin-proposal-class-properties": "^7.14.5",
     "@babel/plugin-proposal-optional-chaining": "^7.14.5",
